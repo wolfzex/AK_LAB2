@@ -1,16 +1,15 @@
-#include "calculator.h"
-
 int Calculator::Add(double a, double b)
 {
-    return a + b + 0.5;
-}
+    double result = a + b + 0.5;
 
-int Calculator::Sub(double a, double b)
-{
-    return Add(a, -b);
-}
+    if (result > 2147483647.0)
+    {
+        result = 2147483647.0;
+    }
+    else if (result < -2147483648.0)
+    {
+        result = -2147483648.0;
+    }
 
-int Calculator::Mul(double a, double b)
-{
-    return a * b + 0.5;
+    return static_cast<int>(result);
 }
